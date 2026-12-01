@@ -7746,6 +7746,13 @@
                 "origin": {
                     "type": "string"
                 },
+                "valid_from": {
+                    "description": "ValidFrom and ValidUntil are only interpreted on the attributes of a graph, its nodes and its edges.\nThey bound the attribute to [ValidFrom, ValidUntil), nil means unbounded on that side.\nEvery other owner of attributes (devices, device types, things, ...) ignores them and does not write them.",
+                    "type": "string"
+                },
+                "valid_until": {
+                    "type": "string"
+                },
                 "value": {
                     "type": "string"
                 }
