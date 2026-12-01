@@ -296,7 +296,8 @@ func TestARefreshedTokenReachesEveryWorkbench(t *testing.T) {
 	// The token is the developer's rather than any one workbench's, so a workbench
 	// left holding an expired one would fail its next platform call for reasons
 	// that have nothing to do with what the developer was doing in it.
-	if err := service.RefreshPlatformToken(context.Background(), bearer+"x"); err != nil {
+	// a different signature; golang-jwt v5 decodes the segment, so it stays base64url
+	if err := service.RefreshPlatformToken(context.Background(), bearer+"eA"); err != nil {
 		t.Fatalf("RefreshPlatformToken: %v", err)
 	}
 	if pushed := countEnvironmentPushes(hub) - before; pushed != 2 {

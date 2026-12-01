@@ -73,16 +73,18 @@ func Start(ctx context.Context, config configuration.Config) (*sync.WaitGroup, e
 	// Devices: one shared client is enough, because ListExtendedDevices and
 	// ReadExtendedDevice set the Authorization header from their token
 	// argument themselves (§5.1).
-	deviceClient := devicerepo.NewClient(config.DeviceRepoUrl, nil)
+	deviceClient := contextFree{devicerepo.NewClient(config.DeviceRepoUrl, devicerepo.Options{})}
 
 	// Ontology: the ontology methods take no token and set no header, relying
 	// on the client-level auth closure instead. Reaching the device repository
 	// through the API gateway therefore needs a client bound to a real token,
 	// or every ontology read is rejected with 401 before it arrives.
 	newOntologyClient := func(token string) ontology.Client {
-		return devicerepo.NewClient(config.DeviceRepoUrl, func() (string, error) {
-			return token, nil
-		})
+		return contextFree{devicerepo.NewClient(config.DeviceRepoUrl, devicerepo.Options{
+			OptionalAuthTokenForApiGatewayRequest: func() (string, error) {
+				return token, nil
+			},
+		})}
 	}
 
 	ontologyRepo := ontology.New(newOntologyClient, ontology.Options{

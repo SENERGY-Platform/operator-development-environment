@@ -51,7 +51,9 @@ func TestOntologyClientSendsTheTokenOnTokenlessMethods(t *testing.T) {
 	defer upstream.Close()
 
 	const token = "Bearer caller-token"
-	client := devicerepo.NewClient(upstream.URL, func() (string, error) { return token, nil })
+	client := contextFree{devicerepo.NewClient(upstream.URL, devicerepo.Options{
+		OptionalAuthTokenForApiGatewayRequest: func() (string, error) { return token, nil },
+	})}
 
 	if _, err, code := client.GetAspectNodes(); err != nil {
 		t.Fatalf("GetAspectNodes: %v (code %d)", err, code)
@@ -92,7 +94,7 @@ func TestANilAuthClosureSendsNoTokenUpstream(t *testing.T) {
 	}))
 	defer upstream.Close()
 
-	client := devicerepo.NewClient(upstream.URL, nil)
+	client := contextFree{devicerepo.NewClient(upstream.URL, devicerepo.Options{})}
 	if _, err, _ := client.GetAspectNodes(); err != nil {
 		t.Fatalf("GetAspectNodes: %v", err)
 	}

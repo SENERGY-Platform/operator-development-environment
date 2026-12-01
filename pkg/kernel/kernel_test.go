@@ -326,7 +326,8 @@ func TestRunPushesTheTokenOnceAndAgainWhenItChanges(t *testing.T) {
 
 	// A refreshed token is a different string, so it is installed again — that is
 	// the whole of §5.6 item 4.
-	if err := service.RefreshPlatformToken(context.Background(), bearer+"x"); err != nil {
+	// a different signature; golang-jwt v5 decodes the segment, so it stays base64url
+	if err := service.RefreshPlatformToken(context.Background(), bearer+"eA"); err != nil {
 		t.Fatalf("RefreshPlatformToken: %v", err)
 	}
 	if executed := hub.Calls().Executed; len(executed) != 4 {
@@ -906,7 +907,7 @@ func TestATokenRefreshWhileACellRunsNeitherQueuesBehindItNorHoldsTheSession(t *t
 		t.Fatalf("Run: %v", err)
 	}
 
-	refreshed := bearer + "x"
+	refreshed := bearer + "eA" // a different signature; golang-jwt v5 decodes the segment, so it stays base64url
 	refreshCtx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 	done := make(chan error, 1)
