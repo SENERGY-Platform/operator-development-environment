@@ -335,12 +335,12 @@ type SessionSpend struct {
 // ModelSpend is one model's share of a conversation, with its tokens kept apart by
 // the kind the provider bills separately.
 type ModelSpend struct {
-	Model             string  `json:"model"`
-	Requests          int64   `json:"requests"`
-	InputTokens       int64   `json:"input_tokens"`
-	CachedInputTokens int64   `json:"cached_input_tokens"`
-	CacheWriteTokens  int64   `json:"cache_write_tokens"`
-	OutputTokens      int64   `json:"output_tokens"`
+	Model             string `json:"model"`
+	Requests          int64  `json:"requests"`
+	InputTokens       int64  `json:"input_tokens"`
+	CachedInputTokens int64  `json:"cached_input_tokens"`
+	CacheWriteTokens  int64  `json:"cache_write_tokens"`
+	OutputTokens      int64  `json:"output_tokens"`
 	// Cost is what the requests were charged when they ran.
 	Cost         float64 `json:"cost"`
 	CostComplete bool    `json:"cost_complete"`
