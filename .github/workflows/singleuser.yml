@@ -45,7 +45,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Operator Lib is installed from a git ref, so two builds of the same
       # Dockerfile can contain different code. Resolving the ref to a commit here
