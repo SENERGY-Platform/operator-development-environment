@@ -26,7 +26,7 @@ jobs:
       new_tag: ${{ steps.tag.outputs.new_tag }}
       new_version: ${{ steps.tag.outputs.new_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The tag action reads the tag history to work out the next version;
           # the default shallow clone contains none of it.
