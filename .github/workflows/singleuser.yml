@@ -105,7 +105,7 @@ jobs:
       # installed from a moving branch, so a broken publish would break spawning
       # for everyone with no obvious cause. The push below is a cache hit.
       - name: Build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./singleuser-image
           load: true
@@ -162,7 +162,7 @@ jobs:
           password: ${{ secrets.CR_PAT }}
 
       - name: Push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./singleuser-image
           push: true
