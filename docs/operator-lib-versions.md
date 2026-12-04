@@ -41,15 +41,19 @@ The distribution matters. The pin the developer can see in the Code pane
 `pyproject.toml`. The kernel is the one that does not consult it: a cell runs
 against the singleuser image's library, which is deployment-wide.
 
-As of 2026-10-07 the library is at `v1.8.1` and pins the same as `v1.7.0`:
+As of 2026-12-04 the library is at `v1.17.0` and pins:
 
 ```text
-ray[data]==2.55.0
-ray[client]==2.55.0
-mlflow==3.8.1
+ray[data]==2.60.1
+ray[client]==2.60.1
+mlflow-skinny==3.8.1
 confluent_kafka==2.4.0
 psycopg2-binary==2.9.11
+python_requires>=3.10
 ```
+
+Up to `v1.9.0` it pinned `ray[data]`/`ray[client]==2.55.0` and the full
+`mlflow==3.8.1`. The paragraphs below record what each release changed.
 
 `v1.6.1` moved none of them. It changes one thing, and only on the experiment
 path: `MLOperator` no longer renames a run it was handed in `MLFLOW_RUN_ID`, so an
@@ -124,6 +128,24 @@ with a `TypeError`, and a target series mapped only in a training topic makes
 status no longer quotes the series; ODE masks it out of a status an older
 library wrote before a model reads it (D38).
 
+`v1.10.0` raises `python_requires` to `>=3.10`, which the scaffold's
+`==3.10.*` already meets, and lets an operator declare its inputs, outputs and
+config and generate a manifest from them. `v1.11.0` depends on
+`mlflow-skinny==3.8.1` instead of the full `mlflow`: the kernel still imports
+`mlflow` as a client, but the server and the full package's extra dependencies
+are no longer in the singleuser image. `v1.10.1` to `v1.15.1` add history
+readers an operator opts into (`reader="sql"`, bucketed reads, Timescale without
+Ray from `v1.14.0`) and an import filter by station, and `v1.15.1` ends the
+MLflow run of every training. None of them moves Ray.
+
+`v1.16.0` moves Ray to 2.60.1. That is step 2 below: the Ray cluster moved to
+`rayproject/ray:2.60.1-py310` (Python 3.10.22) first, on 2026-12-04, and from
+then on a repository pinned below `v1.16.0` fails at `ray.init`. A repository
+that pinned an exact patch in `requires-python`, such as `==3.10.20` for the old
+cluster image, has to loosen it to `==3.10.*` as well, or uv starts the workers
+on an interpreter the new image does not carry. `v1.17.0` moves no pins and
+hands corrections of an input to `correct()` instead of `run()`.
+
 **A version this file names is not necessarily a version that exists.** The
 library bumps `operator_lib/__init__.py`'s `__version__` inside the commit that
 earns it rather than in a release step of its own, so a working copy can read
@@ -140,6 +162,7 @@ As of 2026-09-21, `v1.7.0` is tagged on `master`; the steps below it are not run
 As of 2026-10-06, `v1.7.1` is tagged on `master`.
 As of 2026-10-07, `v1.8.0` is tagged on `master`.
 As of 2026-10-07, `v1.8.1` is tagged on `master`.
+As of 2026-12-04, `v1.17.0` is tagged on `master`.
 
 ## Why only the latest is supported
 
@@ -313,7 +336,7 @@ anybody about it.
    sentence.
 9. **Update what names a version in this repository.** Test fixtures at
    [scaffold_test.go:33](../pkg/repo/scaffold_test.go#L33) and
-   [repotest/github.go:80](../pkg/repo/repotest/github.go#L80) hard-code `v1.3.1`;
+   [repotest/github.go:80](../pkg/repo/repotest/github.go#L80) hard-code `v1.17.0`;
    they are fixtures and will keep passing, but they are also what a reader takes
    for current. The frontend contract fixtures
    ([repo_scaffold.json](../frontend/src/__contract__/repo_scaffold.json),

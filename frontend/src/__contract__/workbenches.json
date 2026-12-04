@@ -11,7 +11,7 @@
         "full_name": "jonah/pv-forecast",
         "html_url": "https://github.test/jonah/pv-forecast",
         "name": "pv-forecast",
-        "operator_lib_ref": "v1.3.1",
+        "operator_lib_ref": "v1.17.0",
         "owner": "jonah",
         "path": "jonah/pv-forecast",
         "private": false,

@@ -32,7 +32,7 @@ func renderTestScaffold(t *testing.T) map[string]string {
 		Name:           "PV-Forecast",
 		Description:    "Forecast PV generation",
 		OperatorLib:    "SENERGY-Platform/analytics-operator-lib-python",
-		OperatorLibRef: "v1.3.1",
+		OperatorLibRef: "v1.17.0",
 		Image:          "ghcr.io/senergy-platform/pv-forecast",
 		Branch:         "main",
 	})
@@ -127,7 +127,7 @@ func TestTheWorkflowPushesToGhcr(t *testing.T) {
 // The pin of D15 has to reach the one file that installs the library.
 func TestThePinReachesTheProjectFile(t *testing.T) {
 	pyproject := renderTestScaffold(t)["pyproject.toml"]
-	want := "git+https://github.com/SENERGY-Platform/analytics-operator-lib-python.git@v1.3.1"
+	want := "git+https://github.com/SENERGY-Platform/analytics-operator-lib-python.git@v1.17.0"
 	if !strings.Contains(pyproject, want) {
 		t.Errorf("pyproject.toml does not pin Operator Lib:\n%s", pyproject)
 	}

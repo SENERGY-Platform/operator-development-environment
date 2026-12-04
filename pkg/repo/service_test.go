@@ -80,11 +80,11 @@ func TestCreateScaffoldCommitAndPush(t *testing.T) {
 		}
 	}
 	// The pin of D15 is recorded, not merely rendered.
-	if status.Link.OperatorLibRef != "v1.3.1" {
+	if status.Link.OperatorLibRef != "v1.17.0" {
 		t.Errorf("operator lib ref = %q, want the resolved tag", status.Link.OperatorLibRef)
 	}
 	pyproject := h.read(t, "jonah/pv-forecast/pyproject.toml")
-	if !strings.Contains(pyproject, "@v1.3.1") {
+	if !strings.Contains(pyproject, "@v1.17.0") {
 		t.Errorf("pyproject does not carry the pin:\n%s", pyproject)
 	}
 
@@ -544,7 +544,7 @@ func TestASecondScaffoldKeepsTheOriginalPin(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Scaffold: %v", err)
 	}
-	if result.OperatorLibRef != "v1.3.1" {
+	if result.OperatorLibRef != "v1.17.0" {
 		t.Errorf("pin = %q, want the ref the repository was scaffolded with", result.OperatorLibRef)
 	}
 	if len(result.Written) != 1 || result.Written[0] != "op.py" {

@@ -77,7 +77,7 @@ func NewGitHub(t testing.TB, cloneURL string) *GitHub {
 	t.Helper()
 	fake := &GitHub{
 		cloneURL:      cloneURL,
-		latestTag:     "v1.3.1",
+		latestTag:     "v1.17.0",
 		latestCommit:  "0123456789abcdef0123456789abcdef01234567",
 		tokenScopes:   "repo, workflow",
 		defaultBranch: "main",
