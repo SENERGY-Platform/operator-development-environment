@@ -35,7 +35,7 @@
 # base changes a developer's Python under them between two sessions.
 #
 # When Operator Lib moves off that pin, move this forward.
-FROM quay.io/jupyter/scipy-notebook:python-3.12.11
+FROM quay.io/jupyter/scipy-notebook:python-3.14.10
 
 USER root
 
