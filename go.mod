@@ -5,25 +5,25 @@ go 1.27.0
 require (
 	github.com/SENERGY-Platform/analytics-flow-engine/lib v0.0.0-20261113110252-e2dfc5b462b1
 	github.com/SENERGY-Platform/analytics-pipeline/lib v0.0.0-20251021095503-e4fc32dc684d
-	github.com/SENERGY-Platform/device-repository/v3 v3.15.2
-	github.com/SENERGY-Platform/device-selection/v2 v2.2.3
+	github.com/SENERGY-Platform/device-repository/v3 v3.20.0
+	github.com/SENERGY-Platform/device-selection/v2 v2.2.4
 	github.com/SENERGY-Platform/gin-middleware v0.14.5
 	github.com/SENERGY-Platform/go-service-base/config-hdl v1.2.0
 	github.com/SENERGY-Platform/go-service-base/struct-logger v0.8.2
 	github.com/SENERGY-Platform/import-deploy v0.5.2
-	github.com/SENERGY-Platform/models/go v0.0.0-20261124133222-4fa8ec1f8523
-	github.com/SENERGY-Platform/permissions-v2 v1.2.1
+	github.com/SENERGY-Platform/models/go v0.0.0-20261210081758-236b35840102
+	github.com/SENERGY-Platform/permissions-v2 v1.3.1
 	github.com/SENERGY-Platform/service-commons v0.0.0-20261201094949-965e4db3037c
-	github.com/SENERGY-Platform/timescale-wrapper v0.5.10
+	github.com/SENERGY-Platform/timescale-wrapper v0.7.1
 	github.com/anthropics/anthropic-sdk-go v1.84.0
 	github.com/gin-contrib/cors v1.7.11
 	github.com/gin-gonic/gin v1.12.0
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/modelcontextprotocol/go-sdk v1.9.0
-	github.com/openai/openai-go/v3 v3.109.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
+	github.com/openai/openai-go/v3 v3.111.0
 	github.com/swaggo/swag v1.16.6
-	gonum.org/v1/gonum v0.17.0
+	gonum.org/v1/gonum v0.18.0
 )
 
 require (
@@ -111,13 +111,13 @@ require (
 	go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin v0.72.0 // indirect
 	go.opentelemetry.io/contrib/instrumentation/go.mongodb.org/mongo-driver/mongo/otelmongo v0.72.0 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
-	go.opentelemetry.io/otel v1.47.0 // indirect
+	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 // indirect
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
-	go.opentelemetry.io/otel/log v1.47.0 // indirect
-	go.opentelemetry.io/otel/metric v1.47.0 // indirect
-	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
-	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+	go.opentelemetry.io/otel/log v1.48.0 // indirect
+	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
+	go.opentelemetry.io/otel/trace v1.48.0 // indirect
 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	go.yaml.in/yaml/v2 v2.4.5 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
