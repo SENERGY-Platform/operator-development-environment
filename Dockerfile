@@ -11,7 +11,7 @@ ENV CGO_ENABLED=0
 RUN go generate ./...
 RUN go build -o ode .
 
-FROM alpine:3.22
+FROM alpine:3.25
 
 RUN apk --no-cache add ca-certificates
 
